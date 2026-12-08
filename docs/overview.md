@@ -243,7 +243,7 @@ A Pactia program is not executed. It is **compiled to module-scoped JSON IR** (`
 - **Model and platform agnostic** — same `.pactia` → same JSON IR; BSC adapts to Cursor, Claude Code, Copilot, or custom agents
 - A **shareable product spec** — backend, web, mobile, desktop in one file or [workspace](language-spec.md#workspace-layout)
 - **Keywords** — `product`, `module`, `service`, `model`, `import`, `export`, `def`, `in`; `@` / `@@` / `#` sigils, prose — [language-spec.md](language-spec.md)
-- Composable via [packages](packages.md) — git repos with semver tags ([kernel](https://github.com/pactia-lang/kernel), [pactia-io](https://github.com/pactia-lang/pactia-io))
+- Composable via [packages](packages.md) — git repos with semver tags ([kernel](https://github.com/pactia-io/kernel), [rust-stack](https://github.com/pactia-io/rust-stack), [html-css-js](https://github.com/pactia-io/html-css-js))
 - Extensible via **`export def`** in packages — not new language keywords
 - Platform macros via product-level `#rust-stack` + `import @pactia/rust-stack` ([platform.md](platform.md))
 - [Role-based](language-spec.md#authorization) at two layers: application roles and party roles
@@ -301,7 +301,7 @@ Pactia is how humans **author**. `pactiac` produces **vendor-neutral IR**. BSC *
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | Product / domain expert      | Prose, `> rules`, `@actor { }`                                                                  |
 | Senior architect / tech lead | `model`, `service`, `@api { }`, `@tag { }`, `#macro`, `@@modifier`, `@surface { }`, `@test { }` |
-| Platform team                | Stack packages on [pactia-io](https://github.com/pactia-lang/pactia-io)                         |
+| Platform team                | Stack packages in the [pactia-io](https://github.com/pactia-io) org                         |
 | Frontend / mobile leads      | `@surface { }`, `@bind { }` in same `.pactia` file                                              |
 | Community / vendors          | Pactia packages (`import @scope/name` from git)                                                 |
 | AI coding agent              | **Never** edits Pactia — implements from IR (`workspace.json` or slice files)                   |

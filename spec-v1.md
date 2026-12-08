@@ -472,7 +472,7 @@ All tags use the same JSON object shape — determined by the registry def. No p
 {
   "tag": "api", "id": "list_orders",
   "modifierTags": ["output"],
-  "modifiers": { "bodyRef": "OrderListResponse" }
+  "modifiers": { "output": "OrderListResponse" }
 }
 ```
 
@@ -543,9 +543,9 @@ All tags use the same JSON object shape — determined by the registry def. No p
 
 | Package | Location |
 |---|---|
-| `@pactia/kernel` | [kernel/](https://github.com/pactia-lang/kernel) — `@entity`, `@api`, `@auth`, `@enum`, `@test`, `@@output`, `@@pk`, `@actor`, `@rule`, `@topology`, `@guide`, etc. |
-| `@pactia/rust-stack` | [rust-stack/](https://github.com/pactia-lang/pactia-io/tree/main/rust-stack) — `#rust-stack` |
-| `@pactia/html-css-js` | [html-css-js/](https://github.com/pactia-lang/pactia-io/tree/main/html-css-js) — web stack macros |
+| `@pactia/kernel` | [pactia-io/kernel](https://github.com/pactia-io/kernel) — `@entity`, `@api`, `@auth`, `@enum`, `@test`, `@@output`, `@@pk`, `@actor`, `@rule`, `@topology`, `@guide`, etc. |
+| `@pactia/rust-stack` | [pactia-io/rust-stack](https://github.com/pactia-io/rust-stack) — `#rust-stack`, `#list`, `#paginated`, `#owner`, `#buyer`, `#create`, `#database` |
+| `@pactia/html-css-js` | [pactia-io/html-css-js](https://github.com/pactia-io/html-css-js) — `#html_css_js` |
 
 ---
 

@@ -157,7 +157,7 @@ Service example — modifier binds to the following host:
         "method": "GET",
         "path": "/api/v1/orders",
         "modifierTags": ["output"],
-        "modifiers": { "bodyRef": "OrderListResponse" },
+        "modifiers": { "output": "OrderListResponse" },
         "provenance": "Pactia"
       },
       { "tag": "auth", "roles": ["Operator"], "provenance": "Pactia" },
@@ -180,6 +180,40 @@ Each appended host object carries **`tag`**, body fields, **`id`** or **`name`**
 Field lines in `@entity` bodies include **`modifierTags`** on each field (`pk`, `nullable`, `pii`, …) even when the modifier body is empty.
 
 Modifier shorthand (`@@output VehicleListResponse` before `@api`) uses **`merge_into_host`** — see [language-spec.md — Tags](language-spec.md#tags).
+
+What a merged tag writes on its host:
+
+| Source | Host gets |
+| --- | --- |
+| `@@output VehicleListResponse` (def declares no field) | `modifiers: { output: "VehicleListResponse" }`, keyed by modifier name so `@@input` and `@@output` never collide |
+| Shorthand on a def that declares fields | the value under its first declared field |
+| `@throws { names: [Forbidden] }` | `modifiers: { throws: { names: ["Forbidden"] } }`, never bare fields on the host |
+
+A host whose body is prose only (`@api list_vehicles { > Newest first. }`) keeps its `id` and pending modifiers; the prose becomes its `text`. Only anonymous blocks such as `@guide { > … }` lower each line to its own `GUIDANCE` item.
+
+### Macro expansion in IR
+
+Macro output stays attributable:
+
+| Macro supplies | IR |
+| --- | --- |
+| A tag (e.g. `@stack` from `#rust-stack`) | the host object, `provenance: "MACRO"` |
+| Prose | `{ "kind": "prose", "text": …, "provenance": "GUIDANCE", "macro": "rust-stack" }` |
+| A field (e.g. `page_size: 20` from `#paginated`) | `modifiers: { paginated: { page_size: 20 } }` on the next host |
+| Anything, inside a service | the next host lists it in `macros: ["list", "paginated", "owner"]` |
+
+```json
+{
+  "tag": "api",
+  "id": "list_vehicles",
+  "method": "GET",
+  "path": "/api/v1/vehicles",
+  "macros": ["list", "paginated", "owner"],
+  "modifierTags": ["output"],
+  "modifiers": { "paginated": { "page_size": 20 }, "output": "VehicleListResponse" },
+  "provenance": "Pactia"
+}
+```
 
 Host-tag prefix shorthand (`@auth Customer` when the package def includes `modifier,`) lowers like the equivalent block body — see [language-spec.md — Tags](language-spec.md#tags).
 
@@ -376,7 +410,11 @@ pactiac compile -w ./my-product -o ./input
 pactia build                    # vendor lock + compile
 ```
 
-`-o` sets the output root; the IR tree (`workspace.json`, `manifest.json`, slices) is written beneath it.
+`-o` sets the output root; the IR tree (`workspace`, `manifest`, slices) is written beneath it. Output is YAML by default; `--json` writes `.json`.
+
+- Warnings and errors print to stderr as `warning: …` and `error: …`.
+- Any error means **no IR is written** and the exit code is **1**, so CI fails on a broken source.
+- A successful compile ends with a count of IR facts per provenance label (`Pactia`, `MACRO`, `GUIDANCE`, …).
 
 ---
 
