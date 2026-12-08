@@ -6,6 +6,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed (2026-12-08)
+
+- **Official packages live in the [pactia-io](https://github.com/pactia-io) org.** The links pointed at `pactia-lang/kernel`, which is private, and at `pactia-lang/pactia-io`, which does not exist. Published: `@pactia/kernel` v1.2.0, `@pactia/rust-stack` v1.0.0, `@pactia/html-css-js` v1.0.0.
+- **Modifier IR is keyed by modifier name**: `@@output X` lowers to `modifiers: { output: "X" }` (was `bodyRef`, which collides when `@@input` is also present). Merged blocks like `@throws { … }` nest under `modifiers.throws`. See [compilation.md](docs/compilation.md#slot--merge-rules).
+
+### Added (2026-12-08)
+
+- **Macro expansion in IR**:
+  - tags from a macro are `MACRO`;
+  - macro prose carries `macro: <name>`;
+  - macro fields lower to `modifiers.<macro>`;
+  - the next host lists applied macros in `macros`.
+
+  See [compilation.md — Macro expansion in IR](docs/compilation.md#macro-expansion-in-ir).
+- **CLI contract**: YAML by default; any error writes no IR and exits 1; a successful compile prints IR facts per provenance label.
+
 ### Added
 
 - **File-local imports** — every `.pactia` file imports the symbols it uses. Fragment files carry their own `import @pactia/…` lines. `product.pactia` holds only product-level imports plus fragment paths for attach. `IMPORT_MISSING` (error) fires when a file uses a symbol without importing it. See [language-spec.md — File-local imports](docs/language-spec.md#file-local-imports).

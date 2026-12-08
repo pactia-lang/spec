@@ -8,7 +8,7 @@
 
 **You write what must stay true. AI writes how it works.**
 
-Pactia is an **AI-native intent language** — compiled by **pactiac** to AI-neutral JSON IR; BSC renders for any model or coding platform. Packages publish as **git repos with semver tags** (Go-style); official libraries live on GitHub ([kernel](https://github.com/pactia-lang/kernel), [pactia-io](https://github.com/pactia-lang/pactia-io)).
+Pactia is an **AI-native intent language** — compiled by **pactiac** to AI-neutral JSON IR; BSC renders for any model or coding platform. Packages publish as **git repos with semver tags** (Go-style); official libraries live on GitHub in the [pactia-io](https://github.com/pactia-io) org ([kernel](https://github.com/pactia-io/kernel), [rust-stack](https://github.com/pactia-io/rust-stack), [html-css-js](https://github.com/pactia-io/html-css-js)).
 
 **Current version:** 1.2  
 **Status:** Specification
@@ -109,8 +109,8 @@ Spec **1.2** documents syntax and IR for products that declare **`pactia 1.0`** 
 | Language | **spec** (this repo) | Pactia 1.2 — grammar, JSON IR, packages |
 | Compiler | [pactiac](https://github.com/pactia-lang/pactiac) | Deterministic compile to module-scoped IR |
 | Package manager | [pactia](https://github.com/pactia-lang/pactia) | `pactia init`, `add`, `install`, `update`, `build` |
-| Kernel packages | [kernel](https://github.com/pactia-lang/kernel) | `@pactia/kernel`, `@pactia/kernel-*` |
-| Stack / surface | [pactia-io](https://github.com/pactia-lang/pactia-io) | Platform packages |
+| Kernel package | [pactia-io/kernel](https://github.com/pactia-io/kernel) | `@pactia/kernel` |
+| Stack / surface | [pactia-io/rust-stack](https://github.com/pactia-io/rust-stack), [pactia-io/html-css-js](https://github.com/pactia-io/html-css-js) | `@pactia/rust-stack`, `@pactia/html-css-js` |
 | Editor | [vscode-pactia](https://github.com/pactia-lang/vscode-pactia) | Syntax, tags, diagnostics |
 | Examples | [examples](https://github.com/pactia-lang/examples) | Canonical workspaces |
 

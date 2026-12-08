@@ -823,7 +823,7 @@ Implementer codes: [grammar-reference.md](grammar-reference.md).
 - Prefix `#macro` above `@api` — use in-block `#name` invocation.
 - Relying on **directory scan** instead of import + attach in `product.pactia`.
 - Putting semver in `import` — use `pactia.toml`.
-- Expecting the language spec to list every package tag — read the package source (e.g. `@pactia/kernel` on [pactia-lang/kernel](https://github.com/pactia-lang/kernel)).
+- Expecting the language spec to list every package tag — read the package source (e.g. `@pactia/kernel` on [pactia-io/kernel](https://github.com/pactia-io/kernel)).
 
 ---
 
