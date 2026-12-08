@@ -77,7 +77,10 @@ Interpolation     ::= "${" Identifier "}"
 ```
 TagBodyItem       ::= ProseLine | MultilineProse | AssignmentLine | FieldDeclLine | NestedTag | MacroApplication
 AssignmentLine    ::= Identifier ":" Value ","
+String            ::= '"' { StringChar | '\\"' | '\\\\' } '"'     (one line)
 ```
+
+Inside a string, `\"` is a quote and `\\` is a backslash; any other backslash is kept as written. Prose (`>` lines) needs no escaping.
 
 ---
 
