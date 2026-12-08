@@ -81,3 +81,41 @@ jobs:
           }
           console.log("ok example lock shape");
           SCRIPT
+
+  snippets:
+    name: compile doc snippets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: pactia-lang/pactiac
+          path: .ci/pactiac
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Build pactiac
+        working-directory: .ci/pactiac
+        run: npm ci && npm run build
+
+      - name: Fetch latest published packages
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/packages
+          for name in kernel rust-stack html-css-js; do
+            url="https://github.com/pactia-io/$name"
+            tag=$(git ls-remote --tags --refs "$url" 'v*' | awk -F/ '{print $NF}' | sort -V | tail -1)
+            dest=".ci/packages/@pactia--$name@${tag#v}"
+            git clone -q --depth 1 --branch "$tag" "$url" "$dest"
+            rm -rf "$dest/.git"
+            echo "$name $tag"
+          done
+
+      - name: Compile every complete program in the docs
+        env:
+          PACTIAC: .ci/pactiac/dist/cli.js
+          PACKAGES: .ci/packages
+        run: node scripts/check-snippets.mjs

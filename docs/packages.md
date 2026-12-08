@@ -310,6 +310,7 @@ export module commerce {
 ```
 
 **Consumer:**
+<!-- snippet: skip (imports an illustrative third-party package) -->
 ```pactia
 import { commerce, OrderService } from @acme/marketplace-backend;
 product MyApp { module(commerce) { service(OrderService) { } } }

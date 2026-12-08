@@ -316,6 +316,7 @@ Grammar: [language-spec.md](language-spec.md)
 
 A mid-altitude program: **roles and entities are tagged where structure helps**; **payment lifecycle, disputes, and escrow rules stay prose** until you need enforceable transitions.
 
+<!-- snippet: skip (imports an illustrative third-party package) -->
 ```pactia
 pactia 1.0
 

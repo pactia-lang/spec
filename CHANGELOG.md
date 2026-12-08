@@ -13,6 +13,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added (2026-12-08)
 
+- **Snippet CI.**
+  - Every complete program (a ```` ```pactia ```` block with a `product`) in the docs is compiled in CI. It uses pactiac `main` and the latest published package tags (`scripts/check-snippets.mjs`).
+  - Programs that are invalid on purpose (multi-file excerpts, `…` placeholders, illustrative third-party packages) carry `<!-- snippet: skip (reason) -->`.
+
 - **Macro expansion in IR**:
   - tags from a macro are `MACRO`;
   - macro prose carries `macro: <name>`;
