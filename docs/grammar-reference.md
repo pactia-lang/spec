@@ -86,6 +86,8 @@ Inside a string, `\"` is a quote and `\\` is a backslash; any other backslash is
 
 ## Implementer error codes
 
+A diagnostic is an **error** only when the IR would be wrong or incomplete; anything else is a **warning**. Every message ends with a fix hint. For an unknown `@` / `@@` / `#` name or field, the hint names the closest declared symbol when exactly one is clearly closest, for example `Unknown tag '@auht'. Did you mean '@auth'?`; otherwise it says how to fix it. A problem is reported once: an unknown tag's fields are not checked, and a macro that cannot expand is not reported again on each expansion pass.
+
 ### Registry
 
 | Code | Condition |
