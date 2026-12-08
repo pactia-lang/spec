@@ -324,6 +324,7 @@ Compile from the project root (directory containing `product.pactia`).
 
 Example:
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 import { orders, orders_model, OrderService } from ./fragments/orders/…;
 

@@ -234,6 +234,7 @@ export context api_notes {
 }
 ```
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 import { api_notes } from ./fragments/catalog-admin.context.pactia;
 
@@ -257,6 +258,7 @@ Diagnostics: `CONTEXT_IMPORT_UNUSED`, `CONTEXT_ATTACH_UNDEFINED`, `CONTEXT_ATTAC
 
 ## Blocks
 
+<!-- snippet: skip (uses … placeholders) -->
 ```pactia
 pactia 1.0
 
@@ -501,6 +503,7 @@ export def hint = > Validate all inputs.
 
 **Consumer import:**
 
+<!-- snippet: skip (multi-file workspace: imports constants from ./shared) -->
 ```pactia
 import { max_page } from @pactia/rust-stack;
 import { * } from @pactia/kernel;  // includes export def constants
@@ -571,6 +574,7 @@ export def max_page = 100
 
 Import symbols, then **attach** in the product shell:
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 import { orders } from ./fragments/orders.module.pactia;
 import { orders_model } from ./fragments/orders.model.pactia;
@@ -595,6 +599,7 @@ Attach names must match imported export symbols. Diagnostics: `IMPORT_UNUSED`, `
 
 Every `.pactia` file imports the symbols it uses. `product.pactia` carries **only** product-level imports plus fragment paths for attach. Fragment files carry their own `@pactia/*` imports.
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 // product.pactia — product-level imports + attach tree
 import { @topology, @tenancy, @guide } from @pactia/kernel;
@@ -637,6 +642,7 @@ See [compilation.md — Workspace assembly](compilation.md#workspace-assembly).
 
 **Inline modules** — still valid alongside attach:
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 product P {
   module(orders) { service(OrderService) { model(orders_model) } }
@@ -682,6 +688,7 @@ Products may declare UI intent with registered product-scoped tags and bind them
 
 ### Import + attach (normative)
 
+<!-- snippet: skip (multi-file workspace: attaches fragments from other files) -->
 ```pactia
 import { @api, #database } from @pactia/kernel;
 import { orders } from ./domains/orders/orders.module.pactia;

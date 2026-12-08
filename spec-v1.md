@@ -42,6 +42,7 @@ Inside blocks, every line is exactly one of:
 
 Root block for consumer programs.
 
+<!-- snippet: skip (uses … placeholders) -->
 ```pactia
 pactia 1.0
 
