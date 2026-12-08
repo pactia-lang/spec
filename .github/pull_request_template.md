@@ -23,7 +23,7 @@
 - [ ] `CHANGELOG.md`
 - [ ] `schemas/`
 
-**Tag/macro names:** not in this repo — they belong to packages (e.g. `@pactia/kernel` on [pactia-lang/kernel](https://github.com/pactia-lang/kernel)).
+**Tag/macro names:** not in this repo — they belong to packages (e.g. `@pactia/kernel` on [pactia-io/kernel](https://github.com/pactia-io/kernel)).
 
 **Primary doc / section:**
 
